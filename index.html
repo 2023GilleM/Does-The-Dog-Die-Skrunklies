@@ -25,7 +25,6 @@
     padding: 20px 15px;
     line-height: 1.5;
   }
-  /* Header & Media Info */
   .navbar {
     display: flex;
     justify-content: space-between;
@@ -34,7 +33,7 @@
     border-bottom: 1px solid var(--border);
     margin-bottom: 20px;
   }
-  .logo { font-size: 1.3rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
+  .logo { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
   .logo span { color: var(--text); font-weight: 400; font-size: 0.9rem; }
   
   .hero {
@@ -47,8 +46,8 @@
     margin-bottom: 20px;
   }
   .poster {
-    width: 120px;
-    height: 170px;
+    width: 110px;
+    height: 155px;
     background: #2d3545;
     border-radius: 6px;
     flex-shrink: 0;
@@ -58,7 +57,6 @@
     text-align: center;
     font-size: 0.8rem;
     color: var(--muted);
-    object-fit: cover;
   }
   .hero-text h1 { margin: 0 0 8px 0; font-size: 1.6rem; }
   .tag {
@@ -71,10 +69,9 @@
     margin-bottom: 10px;
   }
 
-  /* Search & Filter Controls */
   .controls {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 20px;
     flex-wrap: wrap;
   }
@@ -99,13 +96,12 @@
   }
   .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* Trigger Cards */
   .card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 16px 20px;
-    margin-bottom: 12px;
+    padding: 15px 20px;
+    margin-bottom: 10px;
   }
   .card-top {
     display: flex;
@@ -115,120 +111,130 @@
     flex-wrap: wrap;
   }
   .trigger-name { font-weight: 700; font-size: 1.05rem; }
-  .category-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .category-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
   
-  .vote-box { display: flex; align-items: center; gap: 10px; }
-  .badge {
-    padding: 5px 12px;
+  .vote-group { display: flex; gap: 6px; }
+  .vote-btn {
+    padding: 6px 12px;
     border-radius: 5px;
     font-weight: 700;
-    font-size: 0.85rem;
-    text-transform: uppercase;
+    font-size: 0.8rem;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: 0.15s;
   }
-  .yes { background: rgba(229, 62, 62, 0.2); color: #fc8181; border: 1px solid var(--yes); }
-  .no { background: rgba(56, 161, 105, 0.2); color: #68d391; border: 1px solid var(--no); }
-  .maybe { background: rgba(214, 158, 46, 0.2); color: #f6e05e; border: 1px solid var(--maybe); }
+  .vote-btn:hover { border-color: var(--text); color: var(--text); }
+  .vote-btn.yes.selected { background: var(--yes); border-color: var(--yes); color: white; }
+  .vote-btn.no.selected { background: var(--no); border-color: var(--no); color: white; }
+  .vote-btn.maybe.selected { background: var(--maybe); border-color: var(--maybe); color: #12151c; }
 
   details {
-    margin-top: 12px;
-    padding-top: 10px;
+    margin-top: 10px;
+    padding-top: 8px;
     border-top: 1px solid var(--border);
     font-size: 0.9rem;
-    color: var(--muted);
   }
   summary { cursor: pointer; color: var(--accent); font-weight: 600; user-select: none; }
-  details p { margin: 8px 0 0 0; color: var(--text); }
-
-  @media (max-width: 550px) {
-    .hero { flex-direction: column; align-items: center; text-align: center; }
-  }
+  details p { margin: 6px 0 0 0; color: var(--text); }
 </style>
 </head>
 <body>
 
   <div class="navbar">
-    <div class="logo">DoesTheDogDie? <span>// Personal AU Edition</span></div>
+    <div class="logo">DoesTheDogDie? <span>// AU Edition</span></div>
+    <button onclick="resetVotes()" style="background:none; border:1px solid var(--border); color:var(--muted); padding:5px 10px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Reset Clicks</button>
   </div>
 
-  <!-- EDIT YOUR AU HEADER INFO HERE -->
+  <!-- EDIT YOUR AU INFO HERE -->
   <div class="hero">
-    <!-- To add a poster image, replace the div below with: <img class="poster" src="YOUR_IMAGE_LINK.jpg"> -->
     <div class="poster">AU Cover<br>Art</div>
     <div class="hero-text">
       <span class="tag">Fandom / AU Universe</span>
       <h1>Your AU Title Here</h1>
-      <p style="color: var(--muted); margin: 0;">Write your AU synopsis here! Keep track of major plot points, character fates, and warnings while you draft.</p>
+      <p style="color: var(--muted); margin: 0;">Click Yes, No, or Maybe on any trigger below to track what happens in your story!</p>
     </div>
   </div>
 
-  <!-- SEARCH & FILTER BAR (Works automatically!) -->
+  <!-- SEARCH & FILTER -->
   <div class="controls">
-    <input type="text" id="searchInput" onkeyup="filterCards()" placeholder="Search triggers or notes...">
+    <input type="text" id="searchInput" onkeyup="filterCards()" placeholder="Search triggers...">
     <button class="filter-btn active" onclick="filterStatus('all', this)">All</button>
     <button class="filter-btn" onclick="filterStatus('yes', this)">Yes</button>
     <button class="filter-btn" onclick="filterStatus('no', this)">No</button>
-    <button class="filter-btn" onclick="filterStatus('maybe', this)">Drafting / Maybe</button>
+    <button class="filter-btn" onclick="filterStatus('maybe', this)">Maybe</button>
+    <button class="filter-btn" onclick="filterStatus('unset', this)">Unanswered</button>
   </div>
 
-  <!-- TRIGGER LIST: Copy and paste any <div class="card"> block to add more! -->
-  <div id="triggerList">
+  <!-- CARDS AUTO-GENERATE HERE -->
+  <div id="triggerList"></div>
 
-    <!-- TRIGGER 1 -->
-    <div class="card" data-status="no">
-      <div class="card-top">
-        <div>
-          <div class="category-label">Animals</div>
-          <div class="trigger-name">Does the dog die?</div>
-        </div>
-        <div class="vote-box">
-          <span class="badge no">No (100%)</span>
-        </div>
-      </div>
-      <details>
-        <summary>Spoiler Notes (1)</summary>
-        <p><strong>Chapter 4:</strong> The dog gets separated during the chase scene, but reunites with Character B safely at the end of the arc.</p>
-      </details>
-    </div>
-
-    <!-- TRIGGER 2 -->
-    <div class="card" data-status="yes">
-      <div class="card-top">
-        <div>
-          <div class="category-label">Character Fate</div>
-          <div class="trigger-name">Does a main character die?</div>
-        </div>
-        <div class="vote-box">
-          <span class="badge yes">Yes (100%)</span>
-        </div>
-      </div>
-      <details>
-        <summary>Spoiler Notes (1)</summary>
-        <p><strong>Finale:</strong> Character A sacrifices themselves to destroy the portal. Currently planned to be permanent.</p>
-      </details>
-    </div>
-
-    <!-- TRIGGER 3 -->
-    <div class="card" data-status="maybe">
-      <div class="card-top">
-        <div>
-          <div class="category-label">Relationships</div>
-          <div class="trigger-name">Do the main couple break up?</div>
-        </div>
-        <div class="vote-box">
-          <span class="badge maybe">Maybe / Undecided</span>
-        </div>
-      </div>
-      <details>
-        <summary>Spoiler Notes (1)</summary>
-        <p><strong>Act 2:</strong> They have a massive argument over the secret identity reveal—still deciding if they get back together before the climax.</p>
-      </details>
-    </div>
-
-  </div>
-
-<!-- JAVASCRIPT FOR SEARCH & FILTERING -->
 <script>
+  // EDIT OR ADD YOUR TRIGGERS IN THIS LIST (Just like a Python list of dictionaries!)
+  const triggers = [
+    { id: "t1", cat: "Animals", q: "Does the dog die?", note: "Add your notes here..." },
+    { id: "t2", cat: "Animals", q: "Does a cat or other pet die?", note: "Add your notes here..." },
+    { id: "t3", cat: "Character Fate", q: "Does a main character die?", note: "Add your notes here..." },
+    { id: "t4", cat: "Character Fate", q: "Does a character fake their death / get revived?", note: "Add your notes here..." },
+    { id: "t5", cat: "Character Fate", q: "Does a kid die?", note: "Add your notes here..." },
+    { id: "t6", cat: "Violence & Gore", q: "Is there blood or gore?", note: "Add your notes here..." },
+    { id: "t7", cat: "Violence & Gore", q: "Is someone tortured or kidnapped?", note: "Add your notes here..." },
+    { id: "t8", cat: "Medical & Body", q: "Does someone vomit?", note: "Add your notes here..." },
+    { id: "t9", cat: "Medical & Body", q: "Are there needles or hospital scenes?", note: "Add your notes here..." },
+    { id: "t10", cat: "Mental Health", q: "Does a character have a panic attack?", note: "Add your notes here..." },
+    { id: "t11", cat: "Relationships", q: "Does someone cheat?", note: "Add your notes here..." },
+    { id: "t12", cat: "Relationships", q: "Is there an unrequited love / love triangle?", note: "Add your notes here..." },
+    { id: "t13", cat: "Plot & Ending", q: "Is there a sad or bittersweet ending?", note: "Add your notes here..." },
+    { id: "t14", cat: "Plot & Ending", q: "Does a trusted ally betray the group?", note: "Add your notes here..." },
+    { id: "t15", cat: "Plot & Ending", q: "Is there a cliffhanger ending?", note: "Add your notes here..." }
+  ];
+
   let currentFilter = 'all';
+
+  function renderCards() {
+    const container = document.getElementById('triggerList');
+    const savedVotes = JSON.parse(localStorage.getItem('au_dtdd_votes')) || {};
+    
+    container.innerHTML = triggers.map(t => {
+      const status = savedVotes[t.id] || 'unset';
+      return `
+        <div class="card" data-id="${t.id}" data-status="${status}">
+          <div class="card-top">
+            <div>
+              <div class="category-label">${t.cat}</div>
+              <div class="trigger-name">${t.q}</div>
+            </div>
+            <div class="vote-group">
+              <button class="vote-btn yes ${status === 'yes' ? 'selected' : ''}" onclick="setVote('${t.id}', 'yes')">Yes</button>
+              <button class="vote-btn no ${status === 'no' ? 'selected' : ''}" onclick="setVote('${t.id}', 'no')">No</button>
+              <button class="vote-btn maybe ${status === 'maybe' ? 'selected' : ''}" onclick="setVote('${t.id}', 'maybe')">Maybe</button>
+            </div>
+          </div>
+          <details><summary>AU Notes</summary><p>${t.note}</p></details>
+        </div>
+      `;
+    }).join('');
+    filterCards();
+  }
+
+  function setVote(id, status) {
+    const savedVotes = JSON.parse(localStorage.getItem('au_dtdd_votes')) || {};
+    if (savedVotes[id] === status) {
+      delete savedVotes[id];
+    } else {
+      savedVotes[id] = status;
+    }
+    localStorage.setItem('au_dtdd_votes', JSON.stringify(savedVotes));
+    renderCards();
+  }
+
+  function resetVotes() {
+    if (confirm("Clear all your clicked answers on this device?")) {
+      localStorage.removeItem('au_dtdd_votes');
+      renderCards();
+    }
+  }
 
   function filterStatus(status, btn) {
     currentFilter = status;
@@ -239,18 +245,16 @@
 
   function filterCards() {
     const query = document.getElementById('searchInput').value.toLowerCase();
-    const cards = document.querySelectorAll('.card');
-
-    cards.forEach(card => {
+    document.querySelectorAll('.card').forEach(card => {
       const status = card.getAttribute('data-status');
       const text = card.innerText.toLowerCase();
       const matchesStatus = (currentFilter === 'all' || status === currentFilter);
       const matchesSearch = text.includes(query);
-
       card.style.display = (matchesStatus && matchesSearch) ? 'block' : 'none';
     });
   }
-</script>
 
+  renderCards();
+</script>
 </body>
 </html>
